@@ -16,7 +16,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 # 配置OpenAI客户端
 client = OpenAI(
     # 如果没有配置环境变量，请用阿里云百炼API Key替换：api_key="sk-xxx"
-    api_key="sk-0f368e1e51674e0c9e88272a7b546835",
+    api_key="",
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
 )
 
@@ -175,8 +175,8 @@ async def main(max_concurrent_tasks=3):
     semaphore = asyncio.Semaphore(max_concurrent_tasks)
     
     # 读取清洗后的测试集数据
-    csv_path = r"F:\深圳大学\大四\自然语言处理\大作业\code2\生成文件3\集合.xlsx"
-    excel_path = r"F:\深圳大学\大四\自然语言处理\大作业\code2\生成文件3\模型判断结果.xlsx"
+    csv_path = r"F:\深圳大学\大四\自然语言处理\大作业\code2\生成文件\集合.xlsx"
+    excel_path = r"F:\深圳大学\大四\自然语言处理\大作业\code2\生成文件\模型判断结果.xlsx"
     
     if not os.path.exists(csv_path):
         print(f"文件不存在: {csv_path}")
